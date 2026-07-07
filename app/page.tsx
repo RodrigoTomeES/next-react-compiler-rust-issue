@@ -20,6 +20,9 @@ export default function Page() {
 
   // ⬇️ THE TRIGGER: a nested `const table` that shadows the `useReactTable` `table` below.
   //    Rename it (e.g. `dbTable`) and the bug disappears.
+  //    NB: not specific to `table` — the same shape reproduces with any lowercase intrinsic name
+  //    (confirmed with `section` and `label`): a local named like an intrinsic, shadowed and passed
+  //    as a prop, next to that `<intrinsic>` tag.
   useEffect(() => {
     const table = 'seo_articles';
     void table;
@@ -27,8 +30,7 @@ export default function Page() {
 
   const table = useReactTable({ data, columns: COLUMNS, getCoreRowModel: getCoreRowModel() });
 
-  // `table` passed as a JSX prop, held in a variable rendered on multiple paths.
-  const toolbar = <Toolbar table={table} />;
+  const toolbar = <Toolbar table={table} />; // `table` passed as a prop
 
   // isLoading makes the server render WITHOUT the <table>, so the client's mis-compiled <table_0>
   // is a genuine element (not reconciled back to the server's <table>).
